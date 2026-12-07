@@ -1,7 +1,8 @@
 /*
   /Users/esshka/hireme/ui.js
-  Modal open/close, focus trap, and the Space-to-hide-overlay hotkey.
-  RELEVANT FILES: index.html, styles.css, modal_styles.css, webgl.js
+  Modal open/close, focus trap, Space-to-hide-overlay hotkey, live clock and
+  telemetry, and the card-to-scene accent bridge.
+  RELEVANT FILES: index.html, styles.css, components.css, modal_styles.css, webgl.js
 */
 
 (() => {
@@ -132,7 +133,7 @@
     trapFocus(event);
   });
 
-  /* ---- Live telemetry: the HUD reports real state, not decoration ---- */
+  /* ---- Live telemetry: the rail reports real scene state ---- */
 
   const setText = (el, value) => {
     if (el && el.textContent !== value) el.textContent = value;
@@ -154,6 +155,8 @@
   const fpsEl = document.getElementById('tFps');
   const tierEl = document.getElementById('tTier');
   const resEl = document.getElementById('tRes');
+  const spreadEl = document.getElementById('tSpread');
+  const ticksEl = document.getElementById('tTicks');
 
   function pollStats() {
     if (!window.webglStats) return;
@@ -161,6 +164,15 @@
     setText(fpsEl, stats.fallback ? 'OFF' : String(stats.fps));
     setText(tierEl, stats.fallback ? '2D' : stats.tier.toUpperCase());
     setText(resEl, stats.fallback ? '—' : `${stats.width}×${stats.height}`);
+    setText(spreadEl, stats.fallback ? '—' : stats.spread.toFixed(1));
+    setText(ticksEl, stats.fallback ? '—' : String(Math.round(stats.ticksPerSec)));
+  }
+
+  const hero = document.querySelector('.hero');
+  if (hero) {
+    new IntersectionObserver(([entry]) => {
+      body.classList.toggle('past-hero', entry.intersectionRatio < 0.35);
+    }, { threshold: [0.35] }).observe(hero);
   }
 
   tickClock();
@@ -168,7 +180,7 @@
   setInterval(tickClock, 1000);
   setInterval(pollStats, 500);
 
-  /* ---- Capability tiles recolour the accretion disk ---- */
+  /* ---- Cards retint the scene and switch its behaviour mode ---- */
 
   function hexToRgb(hex) {
     const raw = hex.trim().replace('#', '');
@@ -178,7 +190,8 @@
     return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
   }
 
-  document.querySelectorAll('.domain').forEach((tile) => {
+  document.querySelectorAll('[data-scene-mode]').forEach((tile) => {
+    const mode = tile.dataset.sceneMode;
     let pair;
 
     const enter = () => {
@@ -190,7 +203,7 @@
         ];
       }
       if (window.setSceneAccent && pair[0] && pair[1]) {
-        window.setSceneAccent(pair[0], pair[1]);
+        window.setSceneAccent(pair[0], pair[1], mode);
       }
     };
 

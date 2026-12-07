@@ -1,6 +1,6 @@
 /*
   /Users/esshka/hireme/modal_styles.css
-  HUD-consistent modal surfaces: hairline rules, corner ticks, mono labels.
+  Services and track-record dialogs: graphite sheet, hairline rules, sans prose.
   RELEVANT FILES: index.html, styles.css, ui.js
 */
 
@@ -11,11 +11,11 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: clamp(1rem, 4vh, 3rem) 1rem;
+  padding: clamp(1rem, 5vh, 3.5rem) 1rem;
   overflow-y: auto;
-  background: rgba(2, 4, 10, 0.9);
+  background: rgba(5, 7, 10, 0.88);
   opacity: 0;
-  transition: opacity 240ms ease;
+  transition: opacity 220ms ease;
 }
 
 /* Author `display: flex` outranks the UA sheet's [hidden] rule, so restate it. */
@@ -29,246 +29,204 @@
 
 .modal-content {
   position: relative;
-  width: min(920px, 100%);
-  padding: 2rem clamp(1.1rem, 3vw, 2.2rem) 2.2rem;
-  background: #05090f;
-  border: 1px solid var(--line);
-  transform: translateY(16px);
-  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  width: min(860px, 100%);
+  padding: 2.2rem clamp(1.2rem, 3.5vw, 2.6rem) 2.4rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+  transform: translateY(12px);
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .modal-backdrop.active .modal-content {
   transform: none;
 }
 
-.modal-content::before,
-.modal-content::after {
-  content: '';
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  border: 1px solid var(--amber);
-}
-
-.modal-content::before {
-  top: -1px;
-  left: -1px;
-  border-right: 0;
-  border-bottom: 0;
-}
-
-.modal-content::after {
-  bottom: -1px;
-  right: -1px;
-  border-left: 0;
-  border-top: 0;
-}
-
 .modal-close {
   position: absolute;
-  top: 0.75rem;
-  right: 0.75rem;
-  width: 2rem;
-  height: 2rem;
+  top: 1rem;
+  right: 1rem;
+  width: 2.25rem;
+  height: 2.25rem;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   line-height: 1;
   cursor: pointer;
-  color: var(--mute);
+  color: var(--slate);
   background: transparent;
-  border: 1px solid var(--line-soft);
-  transition: color 180ms ease, border-color 180ms ease;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition: color 160ms ease, border-color 160ms ease;
 }
 
 .modal-close:hover {
-  color: var(--amber-hot);
-  border-color: var(--amber);
+  color: var(--ink);
+  border-color: var(--line-strong);
 }
 
 .modal-content h2 {
-  font-family: var(--mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--amber);
-  padding-bottom: 0.7rem;
-  margin-bottom: 0.9rem;
-  border-bottom: 1px solid var(--line-soft);
+  padding-right: 3rem;
+  font-family: var(--display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
 }
 
 .modal-intro {
-  font-size: 0.82rem;
-  line-height: 1.65;
-  color: var(--ink-dim);
-  margin-bottom: 1.8rem;
   max-width: 62ch;
+  margin-top: 0.7rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.achievements-timeline {
+  margin-top: 1.6rem;
+  border-top: 1px solid var(--line-strong);
 }
 
 .modal-section {
-  margin-top: 1.9rem;
+  margin-top: 2rem;
 }
 
 .modal-section h3 {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--cyan);
-  margin-bottom: 0.65rem;
+  font-family: var(--display);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .section-desc {
-  font-size: 0.78rem;
-  color: var(--mute);
-  margin-bottom: 0.85rem;
+  margin-top: 0.3rem;
+  font-size: 0.9375rem;
+  color: var(--slate);
 }
 
 .modal-section ul {
   list-style: none;
-  display: grid;
-  gap: 0.1rem;
+  margin-top: 0.8rem;
 }
 
 .modal-section li {
-  position: relative;
-  padding: 0.62rem 0 0.62rem 1.35rem;
-  font-size: 0.78rem;
+  padding: 0.75rem 0;
+  font-size: 0.9375rem;
   line-height: 1.6;
-  color: var(--mute);
-  border-top: 1px solid var(--line-soft);
-}
-
-.modal-section li:first-child {
-  border-top: 0;
-}
-
-.modal-section li::before {
-  content: '›';
-  position: absolute;
-  left: 0.25rem;
-  color: var(--amber);
-  opacity: 0.8;
+  color: var(--ink-2);
+  border-top: 1px solid var(--line);
 }
 
 .modal-section li strong {
+  font-weight: 600;
   color: var(--ink);
-  font-weight: 700;
 }
 
 .engagement-grid,
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 0.6rem;
+  gap: 1px;
+  margin-top: 0.9rem;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .engagement-card,
 .metric-card {
-  padding: 0.85rem;
-  border: 1px solid var(--line-soft);
-  transition: border-color 180ms ease;
-}
-
-.engagement-card:hover,
-.metric-card:hover {
-  border-color: var(--amber);
+  padding: 1rem 1.1rem;
+  background: var(--surface-raised);
 }
 
 .engagement-card h4 {
-  font-size: 0.76rem;
-  letter-spacing: 0.06em;
+  font-size: 0.9375rem;
+  font-weight: 600;
   color: var(--ink);
-  margin-bottom: 0.3rem;
 }
 
 .engagement-card p {
-  font-size: 0.72rem;
+  margin-top: 0.3rem;
+  font-size: 0.875rem;
   line-height: 1.5;
-  color: var(--mute);
+  color: var(--slate);
 }
 
 .metric-card {
   display: flex;
   flex-direction: column;
-  gap: 0.28rem;
-  text-align: left;
+  gap: 0.3rem;
 }
 
 .metric-value {
+  font-family: var(--mono);
   font-size: 1.5rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--cyan);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
 }
 
 .metric-label {
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--mute);
+  font-size: 0.8125rem;
+  color: var(--slate);
 }
 
-/* ---- Flight log timeline ---- */
-
-.achievements-timeline {
-  display: grid;
-  gap: 0.1rem;
-}
+/* ---- Track record ---- */
 
 .achievement-item {
   display: grid;
-  grid-template-columns: 2.6rem 1fr;
-  gap: 0.6rem;
-  padding: 1rem 0;
-  border-top: 1px solid var(--line-soft);
-}
-
-.achievement-item:first-child {
-  border-top: 0;
-  padding-top: 0;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.8rem;
+  padding: 1.3rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
 .achievement-idx {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--amber);
-  opacity: 0.8;
+  padding-top: 0.15rem;
+  font-family: var(--mono);
+  font-size: 0.8125rem;
+  color: var(--slate);
 }
 
 .achievement-content h4 {
-  font-size: 0.82rem;
-  letter-spacing: 0.02em;
+  font-family: var(--display);
+  font-size: 1.0625rem;
+  font-weight: 600;
   color: var(--ink);
-  margin-bottom: 0.5rem;
 }
 
 .achievement-list {
   list-style: none;
+  margin-top: 0.6rem;
   display: grid;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
 .achievement-list li {
   position: relative;
-  padding-left: 1rem;
-  font-size: 0.75rem;
+  padding-left: 1.1rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
-  color: var(--mute);
+  color: var(--ink-2);
 }
 
 .achievement-list li::before {
-  content: '·';
+  content: '';
   position: absolute;
-  left: 0.2rem;
-  color: var(--cyan);
+  left: 0;
+  top: 0.8em;
+  width: 6px;
+  height: 1px;
+  background: var(--teal);
 }
 
 @media (max-width: 620px) {
   .modal-content {
-    padding: 1.7rem 1rem 1.6rem;
+    padding: 1.8rem 1.1rem 1.8rem;
   }
 
   .achievement-item {

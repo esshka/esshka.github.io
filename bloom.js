@@ -1,8 +1,9 @@
 /*
   /Users/esshka/hireme/bloom.js
-  HDR render target for the scene plus a dual-filter bloom mip chain, then the
-  tone-mapped composite to the canvas. Returns null when the GPU cannot render
-  to float textures; the caller then draws the scene straight to the canvas.
+  HDR render target for the scene (with a depth buffer for the terrain mesh)
+  plus a dual-filter bloom mip chain, then the tone-mapped composite to the
+  canvas. Returns null when the GPU cannot render to float textures; the
+  caller then draws the scene straight to the canvas.
   RELEVANT FILES: webgl.js, shaders.js, gl-util.js
 */
 
@@ -39,14 +40,21 @@ export function createBloom(gl) {
   let targets = [];
   let sizeKey = '';
 
-  function createTarget(width, height) {
+  function createTarget(width, height, withDepth) {
     const tex = makeTexture(gl, {
       unit: UNIT_SRC, internalFormat: gl.RGBA16F, width, height, format: gl.RGBA, type: gl.HALF_FLOAT,
     });
     const fbo = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-    return { tex, fbo, width, height };
+    let depth = null;
+    if (withDepth) {
+      depth = gl.createRenderbuffer();
+      gl.bindRenderbuffer(gl.RENDERBUFFER, depth);
+      gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, width, height);
+      gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
+    }
+    return { tex, fbo, depth, width, height };
   }
 
   function resize(width, height, levels) {
@@ -57,13 +65,14 @@ export function createBloom(gl) {
     targets.forEach((t) => {
       gl.deleteTexture(t.tex);
       gl.deleteFramebuffer(t.fbo);
+      if (t.depth) gl.deleteRenderbuffer(t.depth);
     });
-    targets = [createTarget(width, height)];
+    targets = [createTarget(width, height, true)];
     for (let i = 1; i <= levels; i += 1) {
       const w = width >> i;
       const h = height >> i;
       if (w < MIN_LEVEL_PX || h < MIN_LEVEL_PX) break;
-      targets.push(createTarget(w, h));
+      targets.push(createTarget(w, h, false));
     }
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
   }

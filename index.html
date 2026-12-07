@@ -5,46 +5,45 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description"
-    content="Evgenii Shevchenko - Software Engineer specializing in Ruby, Python, Java, Clojure, Generative AI, algorithmic trading, event sourcing/CQRS/DDD, computer vision, and real-time systems.">
+    content="Evgenii Shevchenko - Software Engineer specializing in Ruby, Python, Java, Clojure, Rust, Generative AI, algorithmic trading, event sourcing/CQRS/DDD, formal verification, computer vision, and real-time systems.">
   <title>Evgenii Shevchenko | Software Engineer</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2303060e'/><path d='M5 12V5h7M27 20v7h-7' stroke='%23ffa23a' stroke-width='2.5' fill='none'/><circle cx='16' cy='16' r='3.2' fill='%2346f2d6'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230d1117'/><path d='M3 25h5v-5h4v-5h3' stroke='%232de2b3' stroke-width='2.2' fill='none'/><path d='M29 25h-5v-7h-4v-4h-3' stroke='%23f59e42' stroke-width='2.2' fill='none'/><path d='M16 6v20' stroke='%23eef2f8' stroke-width='1.6'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="hud.css">
+  <link rel="stylesheet" href="components.css">
   <link rel="stylesheet" href="modal_styles.css">
 </head>
 
 <body>
   <canvas id="scene" aria-hidden="true"></canvas>
 
-  <div class="hud-frame" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+  <header class="topbar">
+    <span class="topbar-id"><b>Evgenii Shevchenko</b> <span>Software engineer</span></span>
+    <span class="topbar-clock">Belgrade <time id="clock">--:--:--</time></span>
+    <span class="topbar-status">Available for contract</span>
+  </header>
 
-  <main class="hud" id="pageContent">
-    <div class="hud-topbar reveal reveal-1">
-      <span><b>ESSHKA</b> / SOFTWARE ENGINEER</span>
-      <span class="drop">BELGRADE · <time id="clock">--:--:--</time> LOCAL</span>
-      <span class="live">AVAILABLE FOR CONTRACT</span>
-    </div>
+  <main id="pageContent">
+    <section class="hero" aria-labelledby="heroName">
+      <div class="hero-copy">
+        <h1 class="hero-name" id="heroName">Evgenii<br>Shevchenko</h1>
+        <p class="hero-roles"><span>Principal systems consultant</span><span>Creative R&amp;D engineer</span></p>
 
-    <div class="hud-grid">
-      <div class="col reveal reveal-2">
-        <div class="panel-head">Operator <em>/ 01</em></div>
+        <p class="hero-lede">I build production systems where failure costs money: trading engines, event-driven
+          platforms, AI pipelines. In R&amp;D, I work on formal verification, program synthesis and real-time
+          graphics.</p>
 
-        <section class="panel panel-hero">
-
-        <h1 class="callsign">Evgenii<br>Shevchenko</h1>
-
-        <p class="role">Ruby · Python · Java · Clojure — Generative AI, algorithmic trading,
-          event sourcing / CQRS / DDD, computer vision, real-time systems.</p>
-
-        <p class="tagline">15+ years building complex, high-performance systems across generative AI,
+        <p class="hero-tagline">15+ years building complex, high-performance systems across generative AI,
           computer vision, algorithmic trading, fintech/DeFi, and real-time platforms.</p>
 
-        <dl class="readout">
+        <p class="hero-stack"><span class="hero-langs">Ruby · Python · Java · Clojure · Rust</span> — Generative AI,
+          algorithmic trading, event sourcing / CQRS / DDD, computer vision, real-time systems.</p>
+
+        <dl class="metrics">
           <div>
             <dt>Experience</dt>
             <dd>15+ YRS</dd>
@@ -55,7 +54,11 @@
           </div>
           <div>
             <dt>Job success</dt>
-            <dd>100%</dd>
+            <dd>100% JSS</dd>
+          </div>
+          <div>
+            <dt>Largest codebase</dt>
+            <dd>500K+ LOC</dd>
           </div>
         </dl>
 
@@ -66,231 +69,230 @@
           <button class="btn" type="button" data-modal-trigger="achievementsModal">Track record</button>
         </div>
 
-        <p class="contact"><a href="mailto:esshka@gmail.com">esshka@gmail.com</a></p>
-
-        <nav class="links" aria-label="Social links">
-          <a href="https://github.com/esshka" target="_blank" rel="noopener noreferrer" title="GitHub"
-            aria-label="GitHub">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
-            </svg>
-          </a>
-          <a href="mailto:esshka@gmail.com" title="Email" aria-label="Email">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M2 5h20a1 1 0 011 1v12a1 1 0 01-1 1H2a1 1 0 01-1-1V6a1 1 0 011-1zm10 7.2L3.7 7h16.6L12 12.2zm9-3.86l-8.4 5.27a1 1 0 01-1.2 0L3 8.34V17h18V8.34z" />
-            </svg>
-          </a>
-          <a href="https://x.com/genesshk" target="_blank" rel="noopener noreferrer" title="Twitter"
-            aria-label="Twitter">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-            </svg>
-          </a>
-          <a href="https://www.upwork.com/freelancers/~01cd0a1946156a02a1" target="_blank" rel="noopener noreferrer"
-            title="Upwork" aria-label="Upwork">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.546-1.405 0-2.543-1.14-2.543-2.546V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z" />
-            </svg>
-          </a>
-        </nav>
-        </section>
-      </div>
-
-      <div class="col reveal reveal-3">
-        <div class="panel-head">Capability matrix <em>/ 04 domains</em></div>
-
-        <div class="matrix">
-          <article class="domain" style="--accent:#a86bff; --accent-2:#39e0ff">
-            <span class="domain-no" aria-hidden="true">01</span>
-            <h2 class="domain-name">Generative AI &amp; ML</h2>
-            <span class="meter"><i style="--v:.96"></i></span>
-            <dl class="facts">
-              <div>
-                <dt>Stack</dt>
-                <dd>Agentic systems, MCPs, hybrid RAG, fine-tuning, reinforcement learning, neuroevolution</dd>
-              </div>
-              <div>
-                <dt>Shipped</dt>
-                <dd>Agentic pipelines for multi-step market analysis; production RAG over vector search plus knowledge
-                  graphs</dd>
-              </div>
-              <div>
-                <dt>Offer</dt>
-                <dd>AI/ML strategy, production inference pipelines</dd>
-              </div>
-            </dl>
-          </article>
-
-          <article class="domain" style="--accent:#ffc23d; --accent-2:#2ce08a">
-            <span class="domain-no" aria-hidden="true">02</span>
-            <h2 class="domain-name">Algo Trading &amp; Real-Time</h2>
-            <span class="meter"><i style="--v:.92"></i></span>
-            <dl class="facts">
-              <div>
-                <dt>Stack</dt>
-                <dd>Market making, low-latency execution, streaming data, exchange integrations</dd>
-              </div>
-              <div>
-                <dt>Shipped</dt>
-                <dd>Avellaneda-Stoikov market making in Java, Clojure and Python; event-sourced order intake with p99
-                  hot paths</dd>
-              </div>
-              <div>
-                <dt>Offer</dt>
-                <dd>Execution engines, risk systems, market data distribution</dd>
-              </div>
-            </dl>
-          </article>
-
-          <article class="domain" style="--accent:#ff6b52; --accent-2:#5aa2ff">
-            <span class="domain-no" aria-hidden="true">03</span>
-            <h2 class="domain-name">Architecture &amp; Event Systems</h2>
-            <span class="meter"><i style="--v:.98"></i></span>
-            <dl class="facts">
-              <div>
-                <dt>Stack</dt>
-                <dd>EDA, CQRS, event sourcing, DDD, hexagonal and clean architecture</dd>
-              </div>
-              <div>
-                <dt>Shipped</dt>
-                <dd>Core architecture for a 500k+ LOC real-time platform; Kafka and WebSocket fan-out; monolith split
-                  into bounded contexts</dd>
-              </div>
-              <div>
-                <dt>Offer</dt>
-                <dd>Technical architecture review, system design</dd>
-              </div>
-            </dl>
-          </article>
-
-          <article class="domain" style="--accent:#ff5fae; --accent-2:#4ff0c6">
-            <span class="domain-no" aria-hidden="true">04</span>
-            <h2 class="domain-name">Interfaces &amp; Visualization</h2>
-            <span class="meter"><i style="--v:.88"></i></span>
-            <dl class="facts">
-              <div>
-                <dt>Stack</dt>
-                <dd>React, Svelte, Next.js, state architecture, Canvas/WebGL, SSR</dd>
-              </div>
-              <div>
-                <dt>Shipped</dt>
-                <dd>Mapbox GL and Canvas geo-visualization for millions of assets; WebRTC platform; React/MobX rework
-                  for high-frequency updates</dd>
-              </div>
-              <div>
-                <dt>Offer</dt>
-                <dd>Full-stack development, real-time client work</dd>
-              </div>
-            </dl>
-          </article>
+        <div class="contact">
+          <a class="contact-mail" href="mailto:esshka@gmail.com">esshka@gmail.com</a>
+          <nav class="links" aria-label="Social links">
+            <a href="https://github.com/esshka" target="_blank" rel="noopener noreferrer" title="GitHub"
+              aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z" />
+              </svg>
+            </a>
+            <a href="mailto:esshka@gmail.com" title="Email" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M2 5h20a1 1 0 011 1v12a1 1 0 01-1 1H2a1 1 0 01-1-1V6a1 1 0 011-1zm10 7.2L3.7 7h16.6L12 12.2zm9-3.86l-8.4 5.27a1 1 0 01-1.2 0L3 8.34V17h18V8.34z" />
+              </svg>
+            </a>
+            <a href="https://x.com/genesshk" target="_blank" rel="noopener noreferrer" title="Twitter"
+              aria-label="Twitter">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+            <a href="https://www.upwork.com/freelancers/~01cd0a1946156a02a1" target="_blank"
+              rel="noopener noreferrer" title="Upwork" aria-label="Upwork">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-2.539 0-4.51 1.649-5.31 4.366-1.22-1.834-2.148-4.036-2.687-5.892H7.828v7.112c-.002 1.406-1.141 2.546-2.547 2.546-1.405 0-2.543-1.14-2.543-2.546V3.492H0v7.112c0 2.914 2.37 5.303 5.281 5.303 2.913 0 5.283-2.389 5.283-5.303v-1.19c.529 1.107 1.182 2.229 1.974 3.221l-1.673 7.873h2.797l1.213-5.71c1.063.679 2.285 1.109 3.686 1.109 3 0 5.439-2.452 5.439-5.45 0-3-2.439-5.439-5.439-5.439z" />
+              </svg>
+            </a>
+          </nav>
         </div>
+
+        <p class="scene-key">
+          <span class="key-swatch key-bid" aria-hidden="true"></span>Bid depth
+          <span class="key-swatch key-ask" aria-hidden="true"></span>Ask depth
+          <span class="key-swatch key-mid" aria-hidden="true"></span>Mid-price
+          <span class="scene-key-note">The background is a live, synthetic order-book simulation. Move the pointer
+            to probe its liquidity.</span>
+        </p>
       </div>
-    </div>
+    </section>
 
-    <div class="col reveal reveal-4">
-      <div class="panel-head">Recent builds <em>/ open source</em></div>
+    <section class="section" id="capabilities" aria-labelledby="capabilitiesTitle">
+      <div class="section-head">
+        <h2 id="capabilitiesTitle">Core capabilities</h2>
+        <p>Four areas where I own the work from architecture to production.</p>
+      </div>
 
-      <div class="matrix repos">
-        <article class="domain" style="--accent:#ff8a3d; --accent-2:#7af0ff">
-          <span class="domain-no" aria-hidden="true">01</span>
-          <h2 class="domain-name"><a href="https://github.com/esshka/elench" target="_blank" rel="noopener noreferrer">elench</a></h2>
+      <div class="capabilities">
+        <article class="capability" data-scene-mode="ai" style="--accent:#7aa2ff; --accent-2:#b794f6">
+          <h3>Generative AI &amp; ML</h3>
           <dl class="facts">
             <div>
-              <dt>Lang</dt>
-              <dd>Rust</dd>
+              <dt>Stack</dt>
+              <dd>Agentic systems, MCPs, hybrid RAG, fine-tuning, reinforcement learning, neuroevolution</dd>
             </div>
             <div>
-              <dt>What</dt>
-              <dd>Deterministic memory and context engine for LLM agents: content-addressed generations, lazy
-                recompute, weighted MaxSAT context lock</dd>
+              <dt>Shipped</dt>
+              <dd>Agentic pipelines for multi-step market analysis; production RAG over vector search plus knowledge
+                graphs</dd>
             </div>
             <div>
-              <dt>Link</dt>
-              <dd><a href="https://github.com/esshka/elench" target="_blank" rel="noopener noreferrer">repo</a> ·
-                <a href="https://esshka.github.io/elench/" target="_blank" rel="noopener noreferrer">page</a></dd>
+              <dt>Offer</dt>
+              <dd>AI/ML strategy, production inference pipelines</dd>
             </div>
           </dl>
         </article>
 
-        <article class="domain" style="--accent:#8fe36b; --accent-2:#5aa2ff">
-          <span class="domain-no" aria-hidden="true">02</span>
-          <h2 class="domain-name"><a href="https://github.com/esshka/clj-synth" target="_blank" rel="noopener noreferrer">clj-synth</a></h2>
+        <article class="capability" data-scene-mode="trading" style="--accent:#2de2b3; --accent-2:#ff7a59">
+          <h3>Algo Trading &amp; Real-Time</h3>
           <dl class="facts">
             <div>
-              <dt>Lang</dt>
-              <dd>Clojure</dd>
+              <dt>Stack</dt>
+              <dd>Market making, low-latency execution, streaming data, exchange integrations</dd>
             </div>
             <div>
-              <dt>What</dt>
-              <dd>Grammar-constrained program synthesis: a language model picks only legal code, tests judge, guided
-                search repairs</dd>
+              <dt>Shipped</dt>
+              <dd>Avellaneda-Stoikov market making in Java, Clojure and Python; event-sourced order intake with p99
+                hot paths</dd>
             </div>
             <div>
-              <dt>Link</dt>
-              <dd><a href="https://github.com/esshka/clj-synth" target="_blank" rel="noopener noreferrer">repo</a> ·
-                <a href="https://esshka.github.io/clj-synth/" target="_blank" rel="noopener noreferrer">page</a></dd>
+              <dt>Offer</dt>
+              <dd>Execution engines, risk systems, market data distribution</dd>
             </div>
           </dl>
         </article>
 
-        <article class="domain" style="--accent:#ff4d6d; --accent-2:#ffd166">
-          <span class="domain-no" aria-hidden="true">03</span>
-          <h2 class="domain-name"><a href="https://github.com/esshka/provable-ruby" target="_blank" rel="noopener noreferrer">provable-ruby</a></h2>
+        <article class="capability" data-scene-mode="architecture" style="--accent:#60a5fa; --accent-2:#f5c542">
+          <h3>Architecture &amp; Event Systems</h3>
           <dl class="facts">
             <div>
-              <dt>Lang</dt>
-              <dd>Ruby · Lean 4</dd>
+              <dt>Stack</dt>
+              <dd>EDA, CQRS, event sourcing, DDD, hexagonal and clean architecture</dd>
             </div>
             <div>
-              <dt>What</dt>
-              <dd>Proves Ruby business rules for every input: line-for-line Lean 4 translation, conformance probes,
-                drift lock</dd>
+              <dt>Shipped</dt>
+              <dd>Core architecture for a 500k+ LOC real-time platform; Kafka and WebSocket fan-out; monolith split
+                into bounded contexts</dd>
             </div>
             <div>
-              <dt>Link</dt>
-              <dd><a href="https://github.com/esshka/provable-ruby" target="_blank" rel="noopener noreferrer">repo</a></dd>
+              <dt>Offer</dt>
+              <dd>Technical architecture review, system design</dd>
             </div>
           </dl>
         </article>
 
-        <article class="domain" style="--accent:#e8c27a; --accent-2:#c8452e">
-          <span class="domain-no" aria-hidden="true">04</span>
-          <h2 class="domain-name"><a href="https://github.com/esshka/omakase" target="_blank" rel="noopener noreferrer">omakase</a></h2>
+        <article class="capability" data-scene-mode="visualization" style="--accent:#5eead4; --accent-2:#f472b6">
+          <h3>Interfaces &amp; Visualization</h3>
           <dl class="facts">
             <div>
-              <dt>Lang</dt>
-              <dd>Ruby gem</dd>
+              <dt>Stack</dt>
+              <dd>React, Svelte, Next.js, state architecture, Canvas/WebGL, SSR</dd>
             </div>
             <div>
-              <dt>What</dt>
-              <dd>Agents as plain Ruby objects: fields are state, methods are tools, body-less methods are written by
-                the model at runtime</dd>
+              <dt>Shipped</dt>
+              <dd>Mapbox GL and Canvas geo-visualization for millions of assets; WebRTC platform; React/MobX rework
+                for high-frequency updates</dd>
             </div>
             <div>
-              <dt>Link</dt>
-              <dd><a href="https://github.com/esshka/omakase" target="_blank" rel="noopener noreferrer">repo</a> ·
-                <a href="https://esshka.github.io/omakase/" target="_blank" rel="noopener noreferrer">page</a></dd>
+              <dt>Offer</dt>
+              <dd>Full-stack development, real-time client work</dd>
             </div>
           </dl>
         </article>
       </div>
-    </div>
+    </section>
 
-    <div class="col reveal reveal-5">
-      <div class="panel-head">Loadout <em>/ 27 modules</em></div>
+    <section class="section" id="open-source" aria-labelledby="openSourceTitle">
+      <div class="section-head">
+        <h2 id="openSourceTitle">Open source &amp; R&amp;D</h2>
+        <p>Recent builds, all public on GitHub.</p>
+      </div>
 
-      <section class="panel loadout">
-        <span>Ruby</span><span>Python</span><span>Java</span><span>Clojure</span><span>TypeScript</span><span>JavaScript</span><span>C#</span>
-        <span>Rails</span><span>FastAPI</span><span>React</span><span>Svelte</span><span>Next.js</span>
-        <span>LangChain</span><span>LlamaIndex</span><span>PyTorch</span><span>TensorFlow</span>
-        <span>PostgreSQL</span><span>Kafka</span><span>Redis</span><span>Elasticsearch</span><span>ClickHouse</span>
-        <span>Docker</span><span>GitHub Actions</span><span>Prometheus</span><span>Grafana</span><span>WebSockets</span><span>gRPC</span>
-      </section>
-    </div>
+      <ul class="projects">
+        <li class="project" data-scene-mode="architecture" style="--accent:#60a5fa; --accent-2:#f5c542">
+          <div class="project-id">
+            <h3><a href="https://github.com/esshka/elench" target="_blank" rel="noopener noreferrer">elench</a></h3>
+            <ul class="pills" aria-label="Language">
+              <li>Rust</li>
+            </ul>
+          </div>
+          <p class="project-desc">Deterministic memory and context engine for LLM agents: content-addressed
+            generations, lazy recompute, weighted MaxSAT context lock</p>
+          <p class="project-links">
+            <a href="https://github.com/esshka/elench" target="_blank" rel="noopener noreferrer">Repo</a>
+            <a href="https://esshka.github.io/elench/" target="_blank" rel="noopener noreferrer">Live</a>
+          </p>
+        </li>
+
+        <li class="project" data-scene-mode="ai" style="--accent:#7aa2ff; --accent-2:#b794f6">
+          <div class="project-id">
+            <h3><a href="https://github.com/esshka/clj-synth" target="_blank" rel="noopener noreferrer">clj-synth</a>
+            </h3>
+            <ul class="pills" aria-label="Language">
+              <li>Clojure</li>
+            </ul>
+          </div>
+          <p class="project-desc">Grammar-constrained program synthesis: a language model picks only legal code,
+            tests judge, guided search repairs</p>
+          <p class="project-links">
+            <a href="https://github.com/esshka/clj-synth" target="_blank" rel="noopener noreferrer">Repo</a>
+            <a href="https://esshka.github.io/clj-synth/" target="_blank" rel="noopener noreferrer">Live</a>
+          </p>
+        </li>
+
+        <li class="project" data-scene-mode="visualization" style="--accent:#5eead4; --accent-2:#f472b6">
+          <div class="project-id">
+            <h3><a href="https://github.com/esshka/provable-ruby" target="_blank"
+                rel="noopener noreferrer">provable-ruby</a></h3>
+            <ul class="pills" aria-label="Languages">
+              <li>Ruby</li>
+              <li>Lean 4</li>
+            </ul>
+          </div>
+          <p class="project-desc">Proves Ruby business rules for every input: line-for-line Lean 4 translation,
+            conformance probes, drift lock</p>
+          <p class="project-links">
+            <a href="https://github.com/esshka/provable-ruby" target="_blank" rel="noopener noreferrer">Repo</a>
+          </p>
+        </li>
+
+        <li class="project" data-scene-mode="ai" style="--accent:#7aa2ff; --accent-2:#b794f6">
+          <div class="project-id">
+            <h3><a href="https://github.com/esshka/omakase" target="_blank" rel="noopener noreferrer">omakase</a></h3>
+            <ul class="pills" aria-label="Language">
+              <li>Ruby gem</li>
+            </ul>
+          </div>
+          <p class="project-desc">Agents as plain Ruby objects: fields are state, methods are tools, body-less
+            methods are written by the model at runtime</p>
+          <p class="project-links">
+            <a href="https://github.com/esshka/omakase" target="_blank" rel="noopener noreferrer">Repo</a>
+            <a href="https://esshka.github.io/omakase/" target="_blank" rel="noopener noreferrer">Live</a>
+          </p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section" id="stack" aria-labelledby="stackTitle">
+      <div class="section-head">
+        <h2 id="stackTitle">Technical stack</h2>
+        <p>Tools I use in production, grouped by where they sit in a system.</p>
+      </div>
+
+      <dl class="stack">
+        <div>
+          <dt>Languages</dt>
+          <dd><span>Ruby</span><span>Python</span><span>Java</span><span>Clojure</span><span>Rust</span><span>TypeScript</span><span>JavaScript</span><span>C#</span></dd>
+        </div>
+        <div>
+          <dt>AI &amp; Formal Methods</dt>
+          <dd><span>LangChain</span><span>LlamaIndex</span><span>PyTorch</span><span>TensorFlow</span><span>Lean 4</span></dd>
+        </div>
+        <div>
+          <dt>Data &amp; Real-Time</dt>
+          <dd><span>PostgreSQL</span><span>Kafka</span><span>Redis</span><span>Elasticsearch</span><span>ClickHouse</span><span>WebSockets</span><span>gRPC</span></dd>
+        </div>
+        <div>
+          <dt>Web &amp; Infrastructure</dt>
+          <dd><span>Rails</span><span>FastAPI</span><span>React</span><span>Svelte</span><span>Next.js</span><span>Docker</span><span>GitHub Actions</span><span>Prometheus</span><span>Grafana</span></dd>
+        </div>
+      </dl>
+    </section>
   </main>
 
   <div class="mobile-sticky-cta">
@@ -496,14 +498,15 @@
     </div>
   </div>
 
-  <div class="hotkey-hint">
-    <span class="key">Space</span> hide overlay
-  </div>
-
-  <div class="telemetry" aria-hidden="true">
-    <span>FPS <b id="tFps">--</b></span>
-    <span>TIER <b id="tTier">--</b></span>
-    <span>RES <b id="tRes">--</b></span>
+  <div class="rail" aria-hidden="true">
+    <span class="rail-hint"><kbd>Space</kbd> hide overlay</span>
+    <span class="rail-telemetry">
+      <span>FPS <b id="tFps">--</b></span>
+      <span>TIER <b id="tTier">--</b></span>
+      <span>RES <b id="tRes">--</b></span>
+      <span>SPREAD <b id="tSpread">--</b></span>
+      <span>TICKS/S <b id="tTicks">--</b></span>
+    </span>
   </div>
 
   <script type="module" src="webgl.js"></script>

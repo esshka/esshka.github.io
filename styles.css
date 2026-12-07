@@ -1,27 +1,30 @@
 /*
   /Users/esshka/hireme/styles.css
-  Cockpit-HUD base layer: design tokens, canopy scrim, frame, and page layout.
-  No backdrop-filter anywhere — a blurred surface over an animating canvas forces
+  Base layer: design tokens, type, page layout, scrims, bottom rail, fallback.
+  No backdrop-filter anywhere: a blurred surface over an animating canvas forces
   the compositor to re-blur every frame. Static gradient scrims do the same job free.
-  Component rules and all media queries live in hud.css, which loads after this.
-  RELEVANT FILES: hud.css, index.html, modal_styles.css, webgl.js, ui.js
+  Component rules and all media queries live in components.css, which loads after this.
+  RELEVANT FILES: components.css, modal_styles.css, index.html, ui.js, webgl.js
 */
 
 :root {
-  --amber: #ffa23a;
-  --amber-hot: #ffc47a;
-  --cyan: #46f2d6;
-  --cyan-dim: rgba(70, 242, 214, 0.55);
-  --ink: #e9f1ff;
-  --ink-dim: #a9bbd8;
-  --mute: #7d90b0;
-  --line: rgba(150, 190, 235, 0.26);
-  --line-soft: rgba(150, 190, 235, 0.12);
-  --panel-fill: rgba(4, 9, 20, 0.32);
-  --void: #03060e;
+  --bg: #080a0f;
+  --surface: #0d1117;
+  --surface-raised: #121721;
+  --section-fill: rgba(13, 17, 23, 0.86);
+  --line: rgba(215, 228, 248, 0.10);
+  --line-strong: rgba(215, 228, 248, 0.2);
+  --ink: #eef2f8;
+  --ink-2: #c4cedc;
+  --slate: #94a3b8;
+  --teal: #2de2b3;
+  --amber: #f59e42;
+  --blue: #60a5fa;
+  --display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --tick: 11px;
+  --page: min(1240px, 100% - 4rem);
+  --radius: 3px;
 }
 
 * {
@@ -36,14 +39,16 @@ body {
 }
 
 body {
-  font-family: var(--mono);
-  color: var(--ink);
-  background: var(--void);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  background: var(--bg);
   overflow-x: hidden;
-  position: relative;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Legibility scrim + scanlines. Two static layers, composited once. */
+/* Legibility scrim: darkens the text column, leaves the scene's focal right side clear. */
 body::before {
   content: '';
   position: fixed;
@@ -51,41 +56,29 @@ body::before {
   z-index: 1;
   pointer-events: none;
   background:
-    linear-gradient(100deg, rgba(3, 6, 14, 0.9) 0%, rgba(3, 6, 14, 0.6) 34%, rgba(3, 6, 14, 0.16) 62%, transparent 84%),
-    linear-gradient(0deg, rgba(3, 6, 14, 0.55) 0%, transparent 20%);
-}
-
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0.4;
-  background: repeating-linear-gradient(0deg, rgba(140, 190, 235, 0.05) 0 1px, transparent 1px 3px);
+    linear-gradient(90deg, rgba(8, 10, 15, 0.92) 0%, rgba(8, 10, 15, 0.55) 38%, rgba(8, 10, 15, 0) 62%),
+    linear-gradient(0deg, rgba(8, 10, 15, 0.6) 0%, rgba(8, 10, 15, 0) 22%);
+  transition: opacity 260ms ease;
 }
 
 body.webgl-fallback {
   background:
-    radial-gradient(ellipse at 70% 30%, rgba(255, 162, 58, 0.13), transparent 55%),
-    radial-gradient(ellipse at 30% 80%, rgba(70, 242, 214, 0.1), transparent 55%),
-    linear-gradient(180deg, #071022, #03060e);
+    radial-gradient(ellipse 60% 45% at 58% 72%, rgba(45, 226, 179, 0.09), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 78% 70%, rgba(245, 158, 66, 0.08), transparent 70%),
+    linear-gradient(180deg, #0b0e14 0%, var(--bg) 60%);
 }
 
-body.webgl-fallback #scene {
+body.webgl-fallback #scene,
+body.webgl-fallback .scene-key {
   display: none;
 }
 
-body.overlay-hidden .hud,
-body.overlay-hidden .hud-frame,
+body.overlay-hidden::before,
+body.overlay-hidden .topbar,
+body.overlay-hidden main,
 body.overlay-hidden .mobile-sticky-cta {
   opacity: 0;
   pointer-events: none;
-}
-
-body.overlay-hidden::before,
-body.overlay-hidden::after {
-  opacity: 0;
 }
 
 body.modal-open {
@@ -98,113 +91,116 @@ body.modal-open {
   width: 100%;
   height: 100%;
   z-index: 0;
-  /* No CSS filter here: it would force a fullscreen composite pass every frame.
-     The colour grade lives at the end of the scene fragment shader instead. */
 }
 
-/* ---- Instrument frame: corner brackets drawn on the canopy ---- */
-
-.hud-frame {
-  position: fixed;
-  inset: 0.85rem;
-  z-index: 4;
-  pointer-events: none;
-  transition: opacity 260ms ease;
+kbd {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  padding: 0.05rem 0.35rem;
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
 }
 
-.hud-frame span {
-  position: absolute;
-  width: 22px;
-  height: 22px;
-  border: 1px solid var(--amber);
-  opacity: 0.65;
-}
-
-.hud-frame span:nth-child(1) {
-  top: 0;
-  left: 0;
-  border-right: 0;
-  border-bottom: 0;
-}
-
-.hud-frame span:nth-child(2) {
-  top: 0;
-  right: 0;
-  border-left: 0;
-  border-bottom: 0;
-}
-
-.hud-frame span:nth-child(3) {
-  bottom: 0;
-  left: 0;
-  border-right: 0;
-  border-top: 0;
-}
-
-.hud-frame span:nth-child(4) {
-  bottom: 0;
-  right: 0;
-  border-left: 0;
-  border-top: 0;
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
 }
 
 /* ---- Layout ---- */
 
-.hud {
+.topbar,
+main {
   position: relative;
   z-index: 5;
-  width: min(1280px, 100% - 4.2rem);
+  width: var(--page);
   margin: 0 auto;
-  padding: 2rem 0 3.4rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
   transition: opacity 260ms ease;
 }
 
-.hud-topbar {
+.topbar {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 1rem;
-  font-size: var(--tick);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--mute);
-  border-bottom: 1px solid var(--line-soft);
-  padding-bottom: 0.55rem;
+  gap: 1.5rem;
+  padding: 1.1rem 0 0.9rem;
+  font-size: 0.8125rem;
+  color: var(--slate);
+  border-bottom: 1px solid var(--line);
 }
 
-.hud-topbar b {
-  color: var(--amber);
-  font-weight: 500;
+.topbar-id b {
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 0.6rem;
 }
 
-.hud-topbar .live {
-  color: var(--cyan);
+.topbar-clock time {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--ink-2);
+  margin-left: 0.4rem;
 }
 
-.hud-topbar .live::before {
+.topbar-status {
+  color: var(--teal);
+}
+
+.topbar-status::before {
   content: '';
   display: inline-block;
-  width: 5px;
-  height: 5px;
-  margin-right: 0.45rem;
+  width: 6px;
+  height: 6px;
+  margin-right: 0.5rem;
   border-radius: 50%;
-  background: var(--cyan);
-  vertical-align: middle;
-  animation: blip 2.4s ease-in-out infinite;
+  background: var(--teal);
+  vertical-align: 0.1em;
+  animation: pulse 2.4s ease-in-out infinite;
 }
 
-.hud-grid {
+main {
+  padding-bottom: 5rem;
+}
+
+.hero {
+  min-height: calc(100svh - 3.4rem);
   display: grid;
-  /* Hero deliberately narrower than the matrix: the matrix carries two columns
-     of dense text, and the asymmetry stops the page reading as two equal slabs. */
-  grid-template-columns: minmax(340px, 0.82fr) minmax(540px, 1.18fr);
-  gap: 1.15rem;
-  align-items: start;
+  align-content: center;
+  padding: 2.5rem 0 4rem;
 }
 
+.hero-copy {
+  max-width: 41rem;
+  animation: settle 760ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.section {
+  display: grid;
+  grid-template-columns: minmax(12rem, 3fr) 9fr;
+  gap: 2rem 3rem;
+  padding: clamp(1.6rem, 3vw, 2.6rem);
+  margin-top: 1.25rem;
+  background: var(--section-fill);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.section-head h2 {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.section-head p {
+  margin-top: 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--slate);
+  max-width: 28ch;
+}
 
 /* ---- Chrome ---- */
 
@@ -212,70 +208,44 @@ body.modal-open {
   display: none;
 }
 
-/* Bottom rail: hotkey hint left, live telemetry right. */
-.hotkey-hint,
-.telemetry {
+/* The rail belongs to the scene: it fades once the hero scrolls away, unless the page is hidden. */
+.rail {
   position: fixed;
-  bottom: 1.5rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 1.1rem;
   z-index: 15;
-  pointer-events: none;
-  font-size: 10px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--mute);
-  transition: opacity 200ms ease;
-}
-
-.hotkey-hint .key {
-  color: var(--amber);
-  border: 1px solid var(--line);
-  padding: 0.12rem 0.34rem;
-  margin-right: 0.35rem;
-}
-
-.hotkey-hint {
-  left: 1.6rem;
-}
-
-.telemetry {
-  right: 1.6rem;
   display: flex;
-  gap: 1.1rem;
+  justify-content: space-between;
+  pointer-events: none;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--slate);
+  transition: opacity 260ms ease;
 }
 
-.telemetry b {
+body.past-hero:not(.overlay-hidden) .rail {
+  opacity: 0;
+}
+
+.rail-telemetry {
+  display: flex;
+  gap: 1.2rem;
+}
+
+.rail b {
   font-weight: 500;
-  color: var(--cyan);
-}
-
-:focus-visible {
-  outline: 2px solid var(--amber);
-  outline-offset: 2px;
+  color: var(--ink-2);
 }
 
 /* ---- Motion ---- */
 
-.reveal {
-  opacity: 0;
-  animation: riseIn 620ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-}
-
-.reveal-1 { animation-delay: 60ms; }
-.reveal-2 { animation-delay: 150ms; }
-.reveal-3 { animation-delay: 240ms; }
-.reveal-4 { animation-delay: 330ms; }
-.reveal-5 { animation-delay: 400ms; }
-
-@keyframes riseIn {
-  from { opacity: 0; transform: translateY(14px); }
+@keyframes settle {
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
 
-@keyframes sweep {
-  from { transform: scaleX(0); }
-}
-
-@keyframes blip {
+@keyframes pulse {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
+  50% { opacity: 0.3; }
 }

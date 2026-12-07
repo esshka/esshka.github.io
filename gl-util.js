@@ -1,6 +1,6 @@
 /*
   /Users/esshka/hireme/gl-util.js
-  WebGL2 helpers shared by the black hole scene and the bloom chain.
+  WebGL2 helpers shared by the terrain scene and the bloom chain.
   RELEVANT FILES: webgl.js, bloom.js
 */
 
@@ -39,7 +39,9 @@ export function uniformLocations(gl, program, names) {
   return Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)]));
 }
 
-export function makeTexture(gl, { unit, internalFormat, width, height, format, type, data = null, wrapS = gl.CLAMP_TO_EDGE }) {
+export function makeTexture(gl, {
+  unit, internalFormat, width, height, format, type, data = null, wrapS = gl.CLAMP_TO_EDGE, wrapT = gl.CLAMP_TO_EDGE,
+}) {
   const tex = gl.createTexture();
   gl.activeTexture(gl.TEXTURE0 + unit);
   gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -47,6 +49,6 @@ export function makeTexture(gl, { unit, internalFormat, width, height, format, t
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
   gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrapS);
-  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrapT);
   return tex;
 }

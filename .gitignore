@@ -1,5 +1,5 @@
 .DS_Store
-# Rust source for blackhole.wasm lives locally only; the site ships the compiled .wasm.
+# Retired black hole scene: its Rust source stays local and is no longer shipped.
 blackhole/
 .vscode/
 .lsp/
