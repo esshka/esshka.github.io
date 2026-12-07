@@ -27,7 +27,7 @@ const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').mat
 const MOTION_SCALE = REDUCED_MOTION ? 0.4 : 1.0;
 
 const WORLD = [12, 26]; // price half-width, history length (world units)
-const HEIGHT = 0.95;
+const HEIGHT = 1.25;
 const AGE_SPAN = HISTORY - 3; // the head lags one tick and the oldest row is half overwritten
 const SCROLL_SPEED = (WORLD[1] / AGE_SPAN) * TICK_HZ;
 const GLIDE_SPEED = SCROLL_SPEED * 2.2;
@@ -36,10 +36,11 @@ const FADE_IN_SECONDS = 1.6;
 const PROBE_IDLE_MS = 1500;
 const MARKET_SEED = 1337;
 
-// #07090d, inverted through the tone map so the cleared background lands exactly on it.
-const BG = [0x07, 0x09, 0x0d].map((c) => -Math.log(1 - c / 255) / EXPOSURE);
+const BG_DISPLAY = [0x07, 0x09, 0x0d].map((c) => c / 255);
+// The bloom path tone-maps the clear colour too, so it clears with #07090d run backwards through the tone map.
+const BG = BG_DISPLAY.map((c) => -Math.log(1 - c) / EXPOSURE);
 const BID_DEFAULT = [0.18, 0.89, 0.7];
-const ASK_DEFAULT = [0.96, 0.52, 0.33];
+const ASK_DEFAULT = [1.0, 0.56, 0.36];
 
 const TEX_UNIT = { book: 0, spine: 1 };
 
@@ -63,7 +64,7 @@ function frameCamera(w, h, view) {
   const aspect = w / h;
   const landscape = aspect >= 1;
   const tanHalfV = landscape ? 0.4 : Math.max(0.4, 0.3 / aspect);
-  const horizonNdc = landscape ? 0.2 : 0.1;
+  const horizonNdc = landscape ? 0.34 : 0.1;
   const m = MOTION_SCALE;
   return createCamera({
     eye: [
@@ -180,7 +181,9 @@ function createScene(gl, sim, directOutput, meshSize) {
     gl.uniform4fv(u.uPulseB, frame.pulseB);
     gl.uniform1i(u.uPulseCount, frame.pulseCount);
 
-    gl.clearColor(BG[0], BG[1], BG[2], 1);
+    // The direct path writes the clear colour straight to the screen: no tone map, so apply the fade here.
+    const bg = directOutput ? BG_DISPLAY.map((c) => c * frame.fade) : BG;
+    gl.clearColor(bg[0], bg[1], bg[2], 1);
     gl.clearDepth(1);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
@@ -232,7 +235,7 @@ function main() {
   const params = { ...MODES.base };
   let paramsTarget = MODES.base;
 
-  const pointer = { x: 0, y: 0, ndcX: 0, ndcY: 0, movedAt: -Infinity };
+  const pointer = { ndcX: 0, ndcY: 0, movedAt: -Infinity };
   const view = { mouseX: 0, mouseY: 0, spineX: gridToWorldX(midAt(sim, 0)), time: 0 };
   const probe = { world: new Float32Array(3), level: 0, age: 0, strength: 0 };
   const frame = {

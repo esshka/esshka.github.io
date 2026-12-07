@@ -112,8 +112,8 @@ void main() {
 
   vec3 tint = mix(uBid, uAsk, smoothstep(-0.004, 0.004, g.x - sp.r));
   vec3 col = OBSIDIAN * (0.4 + 0.9 * diff);
-  col += tint * (0.012 + 0.22 * pow(depth, 1.3)) * (0.5 + 0.7 * diff);
-  col += tint * rim * 0.12 * smoothstep(0.02, 0.2, depth);
+  col += tint * (0.012 + 0.28 * pow(depth, 1.3)) * (0.5 + 0.7 * diff);
+  col += tint * rim * 0.18 * smoothstep(0.02, 0.2, depth);
   col += tint * b.b * 0.45;
 
   // Contours sit at half-steps so the flat spread floor carries no line.
@@ -122,13 +122,14 @@ void main() {
   float sweep = uSweep * exp(-pow((vWorld.z - sweepZ) / 0.5, 2.0));
   // Near-empty floor only carries noise; keep it line-free unless the wave mode is drawing there.
   float far = (1.0 - smoothstep(0.35, 0.8, g.y)) * max(smoothstep(0.03, 0.1, depth), uWave);
-  col += tint * (aaLine(lc, 1.0) * 0.16 + aaLine(lc / 5.0, 1.4) * 0.22) * (far + 2.5 * sweep);
+  col += tint * (aaLine(lc, 1.0) * 0.24 + aaLine(lc / 5.0, 1.4) * 0.34) * (far + 2.5 * sweep);
 
   // Micro-grid: every 8 price levels across, every second of history along.
   vec2 gc = vec2(g.x * LEVELS / 8.0, g.y * uAgeSpan / TICK_HZ);
   col += vec3(0.55, 0.62, 0.75) * max(aaLine(gc.x, 0.8), aaLine(gc.y, 0.8)) * 0.035;
 
-  float px = fwidth(g.x);
+  // Grazing triangles can give fwidth 0; a NaN here would spread through the bloom chain.
+  float px = max(fwidth(g.x), 1e-5);
   float dm = abs(g.x - sp.r) / px;
   col += SPINE * exp(-dm * dm * 0.35) * (0.55 + 1.6 * sp.a);
   float dq = min(abs(g.x - sp.g), abs(g.x - sp.b)) / px;
@@ -154,7 +155,7 @@ void main() {
   float dp = (length(vWorld.xz - uProbe.xy) - 0.9) / pxWorld;
   col += vec3(0.8, 0.88, 1.0) * exp(-dp * dp) * 0.35 * uProbe.z;
 
-  float vis = exp(-length(vWorld - uCamPos) * 0.035)
+  float vis = exp(-length(vWorld - uCamPos) * 0.026)
             * (1.0 - smoothstep(0.72, 0.98, g.y))
             * smoothstep(0.0, 0.1, g.x) * smoothstep(1.0, 0.9, g.x);
   col = mix(uBg, col, vis);

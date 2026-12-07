@@ -120,8 +120,8 @@
   });
 
   document.addEventListener('keydown', (event) => {
-    const onPageChrome = event.target === document.body || event.target === document.documentElement;
-    if (event.code === 'Space' && !activeModal && onPageChrome) {
+    const onControl = event.target.closest('a, button, input, textarea, select, [contenteditable]');
+    if (event.code === 'Space' && !activeModal && !onControl) {
       event.preventDefault();
       body.classList.toggle('overlay-hidden');
     }
@@ -164,16 +164,13 @@
     setText(fpsEl, stats.fallback ? 'OFF' : String(stats.fps));
     setText(tierEl, stats.fallback ? '2D' : stats.tier.toUpperCase());
     setText(resEl, stats.fallback ? '—' : `${stats.width}×${stats.height}`);
-    setText(spreadEl, stats.fallback ? '—' : stats.spread.toFixed(1));
+    setText(spreadEl, stats.fallback ? '—' : `${stats.spread.toFixed(1)} LVL`);
     setText(ticksEl, stats.fallback ? '—' : String(Math.round(stats.ticksPerSec)));
   }
 
-  const hero = document.querySelector('.hero');
-  if (hero) {
-    new IntersectionObserver(([entry]) => {
-      body.classList.toggle('past-hero', entry.intersectionRatio < 0.35);
-    }, { threshold: [0.35] }).observe(hero);
-  }
+  const syncScrolled = () => body.classList.toggle('scrolled', window.scrollY > 40);
+  window.addEventListener('scroll', syncScrolled, { passive: true });
+  syncScrolled();
 
   tickClock();
   pollStats();
@@ -214,6 +211,9 @@
     tile.addEventListener('mouseenter', enter);
     tile.addEventListener('mouseleave', leave);
     tile.addEventListener('focusin', enter);
-    tile.addEventListener('focusout', leave);
+    // Tabbing between links inside one card must not reset the scene in between.
+    tile.addEventListener('focusout', (event) => {
+      if (!tile.contains(event.relatedTarget)) leave();
+    });
   });
 })();

@@ -208,7 +208,7 @@ main {
   display: none;
 }
 
-/* The rail belongs to the scene: it fades once the hero scrolls away, unless the page is hidden. */
+/* The rail belongs to the scene: it fades as soon as the page scrolls, unless the page is hidden. */
 .rail {
   position: fixed;
   left: 1.5rem;
@@ -224,7 +224,7 @@ main {
   transition: opacity 260ms ease;
 }
 
-body.past-hero:not(.overlay-hidden) .rail {
+body.scrolled:not(.overlay-hidden) .rail {
   opacity: 0;
 }
 
