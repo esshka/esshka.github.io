@@ -99,11 +99,11 @@
         </div>
 
         <p class="scene-key">
-          <span class="key-swatch key-bid" aria-hidden="true"></span>Bid depth
-          <span class="key-swatch key-ask" aria-hidden="true"></span>Ask depth
-          <span class="key-swatch key-mid" aria-hidden="true"></span>Mid-price
-          <span class="scene-key-note">The background is a live, synthetic order-book simulation. Move the pointer
-            to probe its liquidity.</span>
+          <span class="key-swatch key-open" aria-hidden="true"></span>Still open
+          <span class="key-swatch key-refuted" aria-hidden="true"></span>Broke a rule
+          <span class="key-swatch key-proof" aria-hidden="true"></span>Proof
+          <span class="scene-key-note">The background is a solver at work on a real logic puzzle. Move the pointer
+            to choose which branch it tries next.</span>
         </p>
       </div>
     </section>
@@ -516,12 +516,13 @@
       <span>FPS <b id="tFps">--</b></span>
       <span>TIER <b id="tTier">--</b></span>
       <span>RES <b id="tRes">--</b></span>
-      <span>SPREAD <b id="tSpread">--</b></span>
-      <span>TICKS/S <b id="tTicks">--</b></span>
+      <span>TRIED <b id="tTried">--</b></span>
+      <span>REFUTED <b id="tRefuted">--</b></span>
+      <span>PROOF <b id="tProof">--</b></span>
     </span>
   </div>
 
-  <script type="module" src="webgl.js"></script>
+  <script type="module" src="proof.js"></script>
   <script src="ui.js"></script>
 </body>
 

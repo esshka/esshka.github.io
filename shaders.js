@@ -2,7 +2,7 @@
   /Users/esshka/hireme/shaders.js
   GLSL shared by every scene: the fullscreen triangle, the tone-map finish, the
   dual-filter bloom chain and the final composite.
-  RELEVANT FILES: bloom.js, terrain-shaders.js, webgl.js
+  RELEVANT FILES: bloom.js, proof-shaders.js, proof.js
 */
 
 // Fullscreen triangle from gl_VertexID: no vertex buffer at all.

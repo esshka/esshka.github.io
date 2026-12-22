@@ -4,7 +4,7 @@
   No backdrop-filter anywhere: a blurred surface over an animating canvas forces
   the compositor to re-blur every frame. Static gradient scrims do the same job free.
   Component rules and all media queries live in components.css, which loads after this.
-  RELEVANT FILES: components.css, modal_styles.css, index.html, ui.js, webgl.js
+  RELEVANT FILES: components.css, modal_styles.css, index.html, ui.js, proof.js
 */
 
 :root {

@@ -183,14 +183,14 @@
   vertical-align: middle;
 }
 
-.key-ask,
-.key-mid {
+.key-refuted,
+.key-proof {
   margin-left: 1rem;
 }
 
-.key-bid { background: var(--teal); }
-.key-ask { background: var(--amber); }
-.key-mid { background: var(--ink); height: 1px; }
+.key-open { background: #8fa6c8; }
+.key-refuted { background: repeating-linear-gradient(90deg, #ff6b57 0 3px, transparent 3px 5.5px); }
+.key-proof { background: var(--teal); }
 
 .scene-key-note {
   display: block;
@@ -435,7 +435,7 @@
     --page: calc(100% - 2rem);
   }
 
-  /* Portrait: the terrain fills the lower half, so the scrim runs top-down instead. */
+  /* Portrait: the forest fills the lower half, so the scrim runs top-down instead. */
   body::before {
     background: linear-gradient(180deg, rgba(8, 10, 15, 0.92) 0%, rgba(8, 10, 15, 0.74) 55%, rgba(8, 10, 15, 0.5) 100%);
   }

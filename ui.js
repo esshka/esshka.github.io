@@ -2,7 +2,7 @@
   /Users/esshka/hireme/ui.js
   Modal open/close, focus trap, Space-to-hide-overlay hotkey, live clock and
   telemetry, and the card-to-scene accent bridge.
-  RELEVANT FILES: index.html, styles.css, components.css, modal_styles.css, webgl.js
+  RELEVANT FILES: index.html, styles.css, components.css, modal_styles.css, proof.js
 */
 
 (() => {
@@ -155,8 +155,9 @@
   const fpsEl = document.getElementById('tFps');
   const tierEl = document.getElementById('tTier');
   const resEl = document.getElementById('tRes');
-  const spreadEl = document.getElementById('tSpread');
-  const ticksEl = document.getElementById('tTicks');
+  const triedEl = document.getElementById('tTried');
+  const refutedEl = document.getElementById('tRefuted');
+  const proofEl = document.getElementById('tProof');
 
   function pollStats() {
     if (!window.webglStats) return;
@@ -164,8 +165,9 @@
     setText(fpsEl, stats.fallback ? 'OFF' : String(stats.fps));
     setText(tierEl, stats.fallback ? '2D' : stats.tier.toUpperCase());
     setText(resEl, stats.fallback ? '—' : `${stats.width}×${stats.height}`);
-    setText(spreadEl, stats.fallback ? '—' : `${stats.spread.toFixed(1)} LVL`);
-    setText(ticksEl, stats.fallback ? '—' : String(Math.round(stats.ticksPerSec)));
+    setText(triedEl, stats.fallback ? '—' : String(stats.tried));
+    setText(refutedEl, stats.fallback ? '—' : String(stats.refuted));
+    setText(proofEl, stats.solved ? 'FOUND ∎' : 'SEARCHING');
   }
 
   const syncScrolled = () => body.classList.toggle('scrolled', window.scrollY > 40);

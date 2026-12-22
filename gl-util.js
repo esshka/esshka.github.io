@@ -1,7 +1,7 @@
 /*
   /Users/esshka/hireme/gl-util.js
-  WebGL2 helpers shared by the terrain scene and the bloom chain.
-  RELEVANT FILES: webgl.js, bloom.js
+  WebGL2 helpers shared by the proof scene and the bloom chain.
+  RELEVANT FILES: proof-scene.js, bloom.js
 */
 
 function compileShader(gl, src, type) {
